@@ -8,7 +8,7 @@ Its core goal is to keep page numbers strictly matched to their content while ad
 
 ## Model Support
 
-This Skill supports the **GPT model family** and is not tied to a particular minor version.
+GPT-family models are recommended because they generally work well with this Skill.
 
 Different GPT models may vary in long-context handling, formula recognition, chart interpretation, and visual analysis. For long, formula-dense, or highly visual decks, use a GPT model that supports file and image understanding and explain the material in batches to maintain stable page coverage and readability.
 
