@@ -1,6 +1,11 @@
-# lecture-pagewise-explainer-skill
+# lecture-pagewise-explainer-skill（v1.1）
 
 **语言：简体中文 | [English](./README_EN.md)**
+
+## 版本历史
+
+- **v1.0**：于 2026 年 5 月 28 日发布。
+- **v1.1**：于 2026 年 9 月 3 日发布。
 
 一个面向各专业课程的 Codex Skill，用中文逐页翻译、保留并讲解 PDF 课件、讲义和教学幻灯片。
 

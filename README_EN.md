@@ -1,6 +1,11 @@
-# lecture-pagewise-explainer-skill
+# lecture-pagewise-explainer-skill (v1.1)
 
 **Language: [Chinese](./README.md) | English**
+
+## Version History
+
+- **v1.0**: Released on May 28, 2026.
+- **v1.1**: Released on September 3, 2026.
 
 A cross-disciplinary Codex Skill for translating, preserving, and explaining PDF courseware, lecture notes, and teaching slides page by page in English.
 
