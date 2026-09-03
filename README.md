@@ -89,4 +89,4 @@ LICENSE                         MIT License
 
 ## 许可证
 
-MIT License。
+本项目采用 [MIT License](./LICENSE)，版权所有 © 2026 Yiwen Ye（GitHub：[@yeyiwen2006](https://github.com/yeyiwen2006)）。

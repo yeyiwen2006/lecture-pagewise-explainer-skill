@@ -89,4 +89,4 @@ LICENSE                         MIT License
 
 ## License
 
-MIT License.
+This project is licensed under the [MIT License](./LICENSE). Copyright © 2026 Yiwen Ye (GitHub: [@yeyiwen2006](https://github.com/yeyiwen2006)).
