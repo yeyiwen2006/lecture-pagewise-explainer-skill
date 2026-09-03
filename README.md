@@ -1,8 +1,10 @@
 # lecture-pagewise-explainer-skill
 
+**语言：简体中文 | [English](./README_EN.md)**
+
 一个面向各专业课程的 Codex Skill，用中文逐页翻译、保留并讲解 PDF 课件、讲义和教学幻灯片。
 
-它的核心目标是让页码与内容严格对应，同时根据页面实际内容调整讲解方法。无论课件属于数学、自然科学、工程、医学与生命科学、社会科学、经济管理、法律、人文、语言、艺术，还是计算机课程，都不需要先改造成某个专业的衍生版本。
+它的核心目标是让页码与内容严格对应，同时根据页面实际内容调整讲解方法。无论课件属于数学、自然科学、工程、医学与生命科学、社会科学、经济管理、法律、人文、语言、艺术，还是计算机课程，都可以使用本 Skill。
 
 ## 模型适配
 
@@ -48,12 +50,14 @@ Skill 按页面的内容类型选择解释重点，而不是按专业套用固�
 
 ## 如何使用
 
-在对话中调用 `$lecture-pagewise-explainer`，并提供课件 PDF 或页面截图。例如：
+中文版位于仓库根目录，在对话中调用 `$lecture-pagewise-explainer`，并提供课件 PDF 或页面截图。例如：
 
 - `请用 $lecture-pagewise-explainer 逐页讲解这份生物学课件，不要漏掉实验图。`
 - `请逐页翻译并解释这份经济学讲义，公式、图表和模型假设都要讲清楚。`
 - `请按页码解释这些历史课件截图，注意时间线、人物观点和史料来源。`
 - `请逐页讲解这份算法课件，动画递进页只解释新增部分。`
+
+英文版位于 [`english/`](./english/)，安装后的名称为 `lecture-pagewise-explainer-en`，调用方式为 `$lecture-pagewise-explainer-en`。英文说明和示例请查看 [English README](./README_EN.md)。
 
 如果只说“讲解这份课件”，但没有说明是否要求逐页对应，Skill 会先区分两种模式：
 
@@ -73,11 +77,14 @@ Skill 按页面的内容类型选择解释重点，而不是按专业套用固�
 ## 项目文件
 
 ```text
-SKILL.md                 Skill 的主体定义
-agents/openai.yaml       Skill 的展示信息和默认提示
-README.md                项目说明和使用示例
-LICENSE                  MIT License
-.gitignore               常规本地文件忽略规则
+SKILL.md                        中文版 Skill 的主体定义
+agents/openai.yaml              中文版 Skill 的展示信息和默认提示
+english/SKILL.md                英文版 Skill 的主体定义
+english/agents/openai.yaml      英文版 Skill 的展示信息和默认提示
+README.md                       默认显示的中文版项目说明
+README_EN.md                    英文版项目说明
+LICENSE                         MIT License
+.gitignore                      常规本地文件忽略规则
 ```
 
 ## 许可证

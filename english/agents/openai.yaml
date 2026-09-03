@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lecture Pagewise Explainer — English"
+  short_description: "Explain any course deck page by page in English."
+  default_prompt: "Use $lecture-pagewise-explainer-en to explain this course deck page by page in English, adapting the explanation to its subject while preserving every knowledge-bearing page."
