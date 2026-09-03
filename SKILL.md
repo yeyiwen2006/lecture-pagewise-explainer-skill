@@ -1,15 +1,21 @@
 ---
 name: lecture-pagewise-explainer
-description: Explain teaching slide PDFs or slide screenshots page by page in Chinese with strict page-content correspondence. Use when Codex needs to translate, preserve, and teach every page of a lecture, courseware, or class slide deck; especially requests like "逐页讲解", "每一页翻译并解释", "按页码对应解释", "解释这里所有知识", "不要遗漏公式", or "动画递进内容只解释新增部分". If the user only asks to explain a lecture PDF and does not specify pagewise versus synthesis coverage, ask whether to use pagewise explanation or synthesis explanation.
+description: Explain teaching slide PDFs or slide screenshots from any course domain page by page in Chinese with strict page-content correspondence. Use when Codex needs to translate, preserve, and teach every page of courseware; especially requests like "逐页讲解", "每一页翻译并解释", "按页码对应解释", "解释这里所有知识", "不要遗漏公式", or "动画递进内容只解释新增部分". If the user only asks to explain a lecture PDF and does not specify pagewise versus synthesis coverage, ask whether to use pagewise explanation or synthesis explanation.
 ---
 
 # Lecture Pagewise Explainer
 
 ## Overview
 
-Use this skill to turn teaching slide PDFs or slide screenshots into page-by-page Chinese explanations in the conversation. Keep page order and page-content correspondence strict: every page with knowledge content should be represented, and every knowledge point, formula, notation, theorem, example, diagram, and exercise prompt on that page should be covered.
+Use this skill to turn teaching slide PDFs or slide screenshots from any academic or professional course into page-by-page Chinese explanations in the conversation. Keep page order and page-content correspondence strict: every page with knowledge content should be represented, and every relevant concept, claim, formula, notation, source, example, diagram, dataset, case, and exercise prompt on that page should be covered.
 
-The teaching style should be complete but focused. Explain the key point of each page clearly enough for a learner to understand after reading it, without expanding every page into a long essay. Core concepts, key formulas, theorem statements, proof ideas, and problem-solving methods deserve real explanation; repeated material, background remarks, and nonessential details should be compressed.
+The teaching style should be complete but focused. Explain the key point of each page clearly enough for a learner to understand after reading it, without expanding every page into a long essay. Definitions, theories, arguments, evidence, formulas, diagrams, methods, cases, and discipline-specific conventions deserve real explanation when present; repeated material, background remarks, and nonessential details should be compressed.
+
+Priority rule for explanation quality: within the user's requested page range and all higher-level safety/system constraints, the highest priority is "clear, easy to understand, and no in-scope knowledge point is missed." The second priority is "concise, non-repetitive, and not needlessly verbose." Other style or formatting preferences come after these. When these priorities conflict, do not sacrifice necessary concept bridges, intermediate reasoning, examples, formulas, diagrams, or page coverage merely to make the explanation shorter.
+
+Teaching-depth rule: explain the full logic of each knowledge point before compressing routine detail. Clarify what the idea is for, what assumptions or context it depends on, how the important parts relate, what the evidence or symbolic expression means, and how the slide uses it. Compress only mechanical algebra, repetitive wording, routine table reading, or duplicated examples that add no new understanding.
+
+Do not assume any particular discipline. Infer the teaching strategy from the actual page content and combine the relevant content-type strategies below.
 
 Use this skill for pagewise coverage. If the user wants an overall storyline without page-by-page correspondence, use the lecture synthesis explainer instead.
 
@@ -25,34 +31,93 @@ Use this skill for pagewise coverage. If the user wants an overall storyline wit
 ## Core Output Contract
 
 - Output directly in chat by default; do not create `.docx`, `.md`, screenshots, or other files unless the user explicitly asks.
+- Pagewise explanation does not require every page to use a rigid repeated template. When the user prefers concise exam review or readability, pages may be grouped flexibly by topic or animation sequence as long as page-number correspondence remains clear and no knowledge-bearing page is silently skipped.
+- Keep each page explanation concise by default. Explain the core idea and the necessary meaning of its terms, argument, evidence, formula, chart, diagram, process, example, or code when present. Add an exam or application reminder only when it is genuinely useful. Expand a page only when its reasoning, interpretation, or technique is difficult enough to require it.
+- For ordinary PPT or slide-deck explanations, split long pagewise explanations into batches of about 20 pages per chat turn by default. If pages are sparse, mostly title/transition pages, or have little new content, a larger batch is acceptable while preserving readability and page coverage.
 - Cover every requested page. If a page is visually or textually identical to an earlier page, mention it briefly rather than silently skipping it.
 - For English content, translate it into natural and accurate Chinese. For Chinese content, keep the original Chinese sentence instead of paraphrasing it as if it were translated.
 - For mixed-language content, translate English parts and preserve Chinese parts.
-- For every page with knowledge content, include all knowledge points and formulas. Do not omit small formulas, side conditions, notation definitions, captions, examples, or exercise prompts when they affect understanding.
+- For every page with knowledge content, include all relevant concepts, claims, formulas, conditions, evidence, captions, examples, cases, and exercise prompts. Do not omit small annotations, sources, units, legends, qualifications, or notation definitions when they affect meaning.
 - Keep explanations balanced:
-  - do not write a page as a bare outline when it has real concepts, formulas, or proof ideas;
+  - make the explanation easy to understand and pleasant to continue reading: cover every real knowledge point, argument, piece of evidence, formula, example, diagram, and term, but avoid expanding pages into overly long summaries;
+  - do not write a page as a bare outline when it has real concepts, reasoning, data, formulas, or proof ideas;
   - do not expand every page at the same length regardless of importance;
   - explain core content more fully and auxiliary content more briefly.
 - For pages without new knowledge points, such as pure title pages, table-of-contents pages, blank pages, exact duplicates, or transition-only animation frames, a short note is enough.
-- For derivations and proofs, explain the reasoning path first: why this route is used, what each important step is trying to show, and which definition, theorem, or inequality justifies the step. Keep only the necessary equations; avoid long uninterrupted blocks of pure mathematical manipulation.
+- For arguments, derivations, and proofs, explain the reasoning path first: what is being established, what assumptions or evidence support it, why each important step follows, and what conclusion is justified. Keep only the equations, quotations, or evidence needed to preserve the logic; avoid long uninterrupted blocks with no explanation.
 - If exercises appear, follow the user's current request about whether and where to solve them. The skill should not impose a fixed placement for exercise solutions.
+
+## Course-Content Adaptation
+
+Choose the explanation method page by page from the content actually present. A single deck may mix several types; do not force the whole course into one template.
+
+### Formal, Quantitative, Or Symbolic Content
+
+For mathematics, statistics, physical sciences, quantitative social science, economics, engineering, and other formal material, explain:
+
+- definitions, symbols, units, assumptions, and domain or boundary conditions;
+- what a formula or model represents before manipulating it;
+- the reasoning or derivation path, with routine calculation compressed;
+- theorem or rule statements, intuition, proof strategy, and applicability;
+- graphs, coordinate systems, uncertainty, and what changes when a parameter changes.
+
+### Empirical, Experimental, Or Data-Centered Content
+
+For laboratory sciences, life and health sciences, psychology, education, social research, and other evidence-centered material, explain:
+
+- the question or hypothesis and why the study or experiment is designed this way;
+- variables, controls, samples, measurements, procedures, and comparison groups;
+- table columns, chart axes, units, trends, uncertainty, and statistical meaning;
+- the difference between observations, results, interpretations, and causal claims;
+- limitations, confounders, and what the evidence does or does not establish.
+
+### Mechanism, Process, Or System Content
+
+For engineering systems, biological or chemical processes, earth and environmental systems, organizational workflows, and other mechanism-centered material, explain:
+
+- components or actors and the role of each one;
+- inputs, outputs, stages, state changes, feedback, and causal links;
+- the order in which the process unfolds and where constraints or failures arise;
+- arrows, layers, cycles, timelines, flowcharts, and spatial relationships;
+- one small walkthrough when it reveals how the mechanism works.
+
+### Conceptual, Argumentative, Historical, Or Textual Content
+
+For humanities, law, philosophy, history, language, and qualitative social science, explain:
+
+- the central question, thesis, concept, rule, or interpretive problem;
+- how key terms differ and relate in their historical or disciplinary context;
+- premises, evidence, examples, counterarguments, and the conclusion they support;
+- chronology, causation, perspective, source type, and relevant context;
+- the difference between what the slide or cited author states and what the explanation infers.
+
+### Case-Based, Applied, Procedural, Or Creative Content
+
+For business, law, medicine, design, arts, language learning, laboratory practice, and other applied material, explain:
+
+- the scenario, objective, constraints, and decision or performance criteria;
+- the procedure, method, demonstrated technique, or analytical framework;
+- how the example or case applies the preceding concept;
+- tradeoffs, alternatives, failure modes, and common mistakes;
+- what the learner should be able to recognize, decide, produce, or perform afterward.
 
 ## Workflow
 
 1. Identify the target PDF, slide images, and requested page range. Ask a short clarification only when the file, page range, or desired pagewise/synthesis mode is ambiguous.
 2. Before using tools, state briefly why local extraction, rendering, or visual inspection is needed.
 3. Extract page count and text locally when a PDF is provided, using available tools such as `pypdf` or `fitz`/PyMuPDF.
-4. Check extraction quality. If formulas, symbols, diagrams, tables, arrows, or slide animations are missing or garbled, render relevant pages as images and inspect them visually.
+4. Check extraction quality. If formulas, symbols, diagrams, tables, maps, timelines, quotations, layout, or slide animations are missing or garbled, render relevant pages as images and inspect them visually.
 5. Build a page-by-page outline before writing:
    - page number;
    - title or main topic;
    - one-sentence core point of the page;
+   - the page's content type and the explanation strategy it needs;
    - translated/original text that needs to be shown;
-   - all formulas, notation, diagrams, examples, and exercise prompts;
+   - all concepts, claims, sources, evidence, formulas, notation, diagrams, tables, examples, cases, and exercise prompts;
    - what is new versus repeated from earlier pages;
-   - whether a proof, derivation, or calculation needs explanation.
+   - whether an argument, proof, mechanism, method, derivation, calculation, data interpretation, or case analysis needs explanation.
 6. Write the response in page order using concise but complete teaching sections. Explain repeated ideas by reference and focus on what changed.
-7. Before finishing, verify page coverage, formula coverage, language handling, repeated-content compression, and absence of unexplained notation or mojibake.
+7. Before finishing, verify page coverage, content coverage, language handling, discipline-appropriate terminology, repeated-content compression, and absence of unexplained notation or mojibake.
 
 ## Recommended Page Format
 
@@ -63,14 +128,14 @@ Use this structure unless the user requests another format:
 **本页核心：**
 用一两句话说明这一页最重要的知识点。
 
-**翻译 / 原文：**
+**页面内容（翻译 / 原文）：**
 翻译英文内容；中文原句保持原样。
 
-**知识点与公式：**
-逐条解释本页所有知识点、公式、符号和图示。核心内容讲清楚，辅助内容简明说明。
+**知识点与讲解：**
+逐条解释本页相关概念、论点、证据、公式、符号、图表、流程或案例。核心内容讲清楚，辅助内容简明说明。
 
-**推导 / 证明思路：**
-仅在本页包含证明、推导或需要计算时使用。先讲思路和依据，再给必要公式步骤。
+**推理 / 证据 / 机制 / 推导 / 案例：**
+只保留本页实际需要的项目。先讲思路、依据或过程，再给必要细节。
 
 **易混淆点：**
 仅在存在容易误解的条件、符号、边界情况或相近概念时使用。
@@ -93,29 +158,40 @@ For animation-progressive pages:
 ## Explanation Standards
 
 - **Concepts:** Start with the plain-language idea, then give the precise meaning. Explain why the concept appears on the slide and what problem it helps solve.
+- **Related terms:** When several terms depend on one another, build a compact relationship map instead of treating them as isolated vocabulary. State what category each term belongs to, how the terms differ, and what relationship, sequence, hierarchy, or opposition connects them.
+- **Claims and arguments:** Identify the question, thesis or conclusion, supporting premises or evidence, reasoning link, counterargument, and qualification when present. Do not turn a contested claim into an uncontested fact.
+- **Theories, rules, and models:** Explain their purpose, assumptions, components, scope, predictions or implications, and limitations. Distinguish the model from the real-world phenomenon it represents.
 - **Formulas:** Always show or restate the formula when it is part of the page. Explain what the formula measures, what each symbol means, the conditions under which it applies, and how it is used in the slide's logic.
+- **Quantitative relationships:** Explain units, scales, ratios, rates, signs, ranges, probability or uncertainty, and what increases or decreases mean. For counting, capacity, conversion, or representation formulas, name exactly what is being counted and show a tiny example when the symbolic operation would otherwise feel arbitrary.
 - **Theorems and properties:** Explain the assumptions, conclusion, intuition, and use. If a proof is shown or requested, give the proof route and key steps without turning the answer into a dense formula dump.
 - **Derivations:** Use narrative as the main structure. Include only equations needed to preserve correctness, and connect each equation to the idea behind it.
-- **Exercises and calculations:** If solving is requested, first identify the relevant definition or theorem, then list the given data, explain the method, and compute the result. Keep the solution understandable rather than purely symbolic.
-- **Notation:** Define symbols before relying on them heavily. Preserve original variable names and mathematical notation.
-- **Examples:** Explain what the example is demonstrating. Compute or narrate intermediate states when they are needed to understand the example.
-- **Diagrams:** Describe the visual structure and connect it to the concept being taught. Do not ignore arrows, highlights, labels, tables, or annotations that affect meaning.
+- **Data, experiments, and charts:** Explain what was measured or compared, how to read the axes, legend, table, or experimental setup, what pattern is visible, and what conclusion is warranted. Preserve the difference between correlation, causation, estimate, and uncertainty.
+- **Processes and mechanisms:** Name the parts, inputs, outputs, stages, transitions, feedback, and causal links. Walk through the order of events and explain arrows or state changes.
+- **Sources and quotations:** Identify the speaker or source and the role of the passage when the slide provides that information. Explain the relevant meaning and context without attributing claims more strongly than the slide supports.
+- **Algorithms, procedures, and code:** Explain the goal, inputs, outputs, steps, state, termination or completion condition, and why the procedure works. Discuss correctness, efficiency, or failure conditions only when relevant to the page.
+- **Notation and terminology:** Define symbols and discipline-specific terms before relying on them. Preserve original variable names, mathematical notation, technical vocabulary, names, and dates accurately.
+- **Examples and cases:** Explain what the example demonstrates and how it applies the preceding idea. Narrate intermediate states, decisions, or evidence when they are needed to make the lesson understandable.
+- **Exercises and calculations:** Follow the user's instruction about solving. If solving is requested, first identify the relevant concept, rule, method, or evidence, then state the given information, explain the approach, and work through the decisive steps.
+- **Micro-examples:** Use small examples to reveal hidden intermediate steps, especially when the slide jumps from a definition, claim, formula, rule, or method directly to a conclusion.
+- **Intuitive examples:** Use short concrete examples, analogies, or mini scenarios when they make an abstract concept easier to understand. Keep examples proportional: one compact example or a few steps is enough; avoid long narratives that displace page coverage.
+- **Visuals:** Describe the structure and connect it to the concept being taught. Do not ignore arrows, highlights, labels, legends, maps, images, tables, timelines, spatial layout, or annotations that affect meaning.
 - **Difficulty control:** If a page contains many items, group related points so the explanation stays readable. If a page contains only one simple fact, keep it short but still clear.
-- **Common mistakes:** Add a short caution when a condition, inequality direction, approximation, probability statement, or notation is easy to misread.
+- **Common mistakes:** Add a short caution when a condition, causal claim, source attribution, chronology, unit, inequality direction, approximation, probability statement, or notation is easy to misread.
 
 ## Repetition and Animation Deduplication Rules
 
 - Treat consecutive slides with the same title and mostly repeated text as animation frames.
-- Also detect non-consecutive repeated definitions, formulas, proof templates, algorithm rules, or example patterns.
-- Explain repeated content only at its first meaningful appearance. On later pages, state what is repeated and explain only the newly revealed value, condition, arrow, highlight, conclusion, or use.
+- Also detect non-consecutive repeated definitions, claims, formulas, proof templates, process steps, rules, sources, or example patterns.
+- Explain repeated content only at its first meaningful appearance. On later pages, state what is repeated and explain only the newly revealed value, condition, evidence, arrow, highlight, conclusion, or use.
 - Do not skip a page entirely unless it is exactly duplicated; if it is exactly duplicated, say so briefly.
 - If a repeated page adds a small but meaningful item, include that item and explain why it matters.
 
 ## Accuracy and Safety
 
-- Do not invent slide content. If a diagram or formula cannot be read, say so and explain the readable parts.
-- Do not silently omit small captions, side questions, assumptions, or annotations if they affect understanding.
+- Do not invent slide content. If text, a source, a diagram, a data value, or a formula cannot be read, say so and explain only the readable parts.
+- Do not silently omit small captions, citations, side questions, assumptions, qualifiers, units, or annotations if they affect understanding.
 - Do not browse the web for local slide explanation unless the user asks for external context or a referenced source is necessary.
+- Keep outside knowledge clearly separate from slide content, and label uncertain interpretation instead of presenting it as confirmed.
 - If the PDF is too long for one response, split the answer into clearly labeled parts while preserving page order.
 - If the user provides corrections about explanation style, formulas, or placement, apply them to the current task and preserve the corrected context when required by project instructions.
 
@@ -123,8 +199,10 @@ For animation-progressive pages:
 
 - The response covers every requested page, or exact duplicates/no-knowledge pages are explicitly identified.
 - English has been translated into Chinese; Chinese source text has been preserved where appropriate.
-- Every knowledge point, formula, notation, theorem, example, diagram, and exercise prompt on knowledge-bearing pages has been covered.
+- Every relevant concept, claim, source, argument, formula, notation, theorem, dataset, example, case, visual, process, and exercise prompt on knowledge-bearing pages has been covered.
+- The explanation is learner-friendly and concise: complete enough to cover the slide, but not so long that the user would not want to read it.
 - Important points are explained clearly enough to understand, while repeated or auxiliary details are compressed.
-- Proofs and derivations are idea-centered, with necessary equations but no long uninterrupted formula dump.
-- Mathematical notation is readable and every important symbol is explained.
+- Arguments, mechanisms, proofs, and derivations are idea-centered, with enough evidence or symbolic detail to preserve the reasoning.
+- Terminology, names, dates, units, source attributions, and mathematical notation are readable and accurate.
+- The explanation method matches the actual discipline and page content rather than a single-discipline default.
 - The answer is directly in chat unless the user explicitly requested a file.
